@@ -94,8 +94,16 @@ public class HandPhysicsCapsules : MonoBehaviour
         int capsulesCount = Constants.NUM_HAND_JOINTS;
         _capsules = new List<BoneCapsule>(capsulesCount);
         Capsules = _capsules.AsReadOnly();
-        for (int i = (int)HandJointId.HandThumb0; i < (int)HandJointId.HandEnd; ++i)
+        for (int i = 0; i < (int)HandJointId.HandEnd; ++i)
         {
+            // Only finger joints get a capsule, the wrist/forearm chain is skipped.
+            // Resolved through the SDK table because the HandJointId member names
+            // (e.g. HandThumb0) changed between Interaction SDK versions.
+            if (HandJointUtils.JointToFingerList[i] == HandFinger.Invalid)
+            {
+                continue;
+            }
+
             HandJointId currentJoint = (HandJointId)i;
             HandJointId parentJoint = HandJointUtils.JointParentList[i];
             if (parentJoint == HandJointId.Invalid

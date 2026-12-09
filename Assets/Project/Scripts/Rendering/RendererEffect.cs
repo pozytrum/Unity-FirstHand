@@ -202,15 +202,15 @@ namespace Oculus.Interaction.ComprehensiveSample
 
             struct EffectList
             {
-                // Unity 6: EntityId cannot be summed like the old int InstanceID,
-                // so the cache key is a stable string of the involved object ids.
+                // Unity 6: EntityId cannot be summed like the old int InstanceID, and its
+                // implicit int conversion is obsolete, so the cache key is built from strings.
                 public static string GetID(Material baseMaterial, List<RendererEffect> effects)
                 {
                     StringBuilder builder = new StringBuilder();
-                    builder.Append(baseMaterial.GetEntityId());
+                    builder.Append(baseMaterial.GetEntityId().ToString());
                     for (int i = 0; i < effects.Count; i++)
                     {
-                        builder.Append(';').Append(effects[i]._id);
+                        builder.Append(';').Append(effects[i]._id.ToString());
                     }
                     return builder.ToString();
                 }
