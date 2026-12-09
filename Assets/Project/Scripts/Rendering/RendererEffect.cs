@@ -2,6 +2,7 @@
 
 using System;
 using System.Collections.Generic;
+using System.Text;
 using UnityEngine;
 using UnityEngine.Assertions;
 using UnityEngine.Profiling;
@@ -18,7 +19,7 @@ namespace Oculus.Interaction.ComprehensiveSample
         private static Dictionary<Renderer, RendererEffectList> _rendererEffects = new Dictionary<Renderer, RendererEffectList>();
 
         string _profilerName;
-        int _id => GetInstanceID();
+        EntityId _id => GetEntityId();
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void Init()
@@ -173,12 +174,12 @@ namespace Oculus.Interaction.ComprehensiveSample
 
         static class EffectedMaterialRepo
         {
-            static Dictionary<long, Material> _materials = new Dictionary<long, Material>();
+            static Dictionary<string, Material> _materials = new Dictionary<string, Material>();
 
             [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
             static void Init()
             {
-                _materials = new Dictionary<long, Material>();
+                _materials = new Dictionary<string, Material>();
             }
 
             public static Material GetMaterial(Material originalMaterial, List<RendererEffect> effects)
@@ -201,14 +202,17 @@ namespace Oculus.Interaction.ComprehensiveSample
 
             struct EffectList
             {
-                public static long GetID(Material baseMaterial, List<RendererEffect> effects)
+                // Unity 6: EntityId cannot be summed like the old int InstanceID,
+                // so the cache key is a stable string of the involved object ids.
+                public static string GetID(Material baseMaterial, List<RendererEffect> effects)
                 {
-                    long id = baseMaterial.GetInstanceID();
+                    StringBuilder builder = new StringBuilder();
+                    builder.Append(baseMaterial.GetEntityId());
                     for (int i = 0; i < effects.Count; i++)
                     {
-                        id += effects[i]._id;
+                        builder.Append(';').Append(effects[i]._id);
                     }
-                    return id;
+                    return builder.ToString();
                 }
             }
         }

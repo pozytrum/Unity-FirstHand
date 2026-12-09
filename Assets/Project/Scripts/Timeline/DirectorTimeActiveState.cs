@@ -54,12 +54,12 @@ namespace Oculus.Interaction.ComprehensiveSample
 
     public static class TimelineExtensions
     {
-        private static Dictionary<int, double> _durations = new Dictionary<int, double>();
+        private static Dictionary<EntityId, double> _durations = new Dictionary<EntityId, double>();
 
         public static double GetDurationFast(this PlayableAsset playableAsset)
         {
             double duration;
-            var id = playableAsset.GetInstanceID();
+            var id = playableAsset.GetEntityId();
             if (!_durations.TryGetValue(id, out duration))
             {
                 duration = playableAsset.duration;

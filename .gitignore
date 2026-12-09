@@ -87,3 +87,7 @@ Assets/TextMesh Pro.meta
 /.vs/
 .DS_Store
 user.keystore
+
+# Unity build artifacts (should never be committed)
+/RuntimeActionBindings.json
+/TempAssembly.dll

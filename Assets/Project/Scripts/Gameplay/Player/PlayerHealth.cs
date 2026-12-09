@@ -26,8 +26,10 @@ namespace Oculus.Interaction.ComprehensiveSample
 
         private void Awake()
         {
-            _damageID = GetInstanceID() + "damage";
-            _recoverID = GetInstanceID() + "recover";
+            // Unity 6: GetInstanceID() is obsolete (error), object identity is EntityId now.
+            // The string is used as an in-memory tween key only, it is never serialized.
+            _damageID = $"{GetEntityId()}damage";
+            _recoverID = $"{GetEntityId()}recover";
 
             if (!_vignette)
             {

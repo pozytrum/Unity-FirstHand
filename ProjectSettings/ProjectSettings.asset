@@ -137,7 +137,6 @@ PlayerSettings:
   preloadedAssets:
   - {fileID: 11400000, guid: b5a37fa1d43d44843abba8aaa959e5b5, type: 2}
   - {fileID: -4421782107011802115, guid: 058239685c405a640aa90bbf59a3bbd2, type: 2}
-  - {fileID: 11400000, guid: b6158bbb4defc554281c5a143999ddbf, type: 2}
   metroInputSource: 0
   wsaTransparentSwapchain: 0
   m_HolographicPauseOnTrackingLoss: 1
@@ -382,7 +381,7 @@ PlayerSettings:
   m_BuildTargetGraphicsJobMode: []
   m_BuildTargetGraphicsAPIs:
   - m_BuildTarget: AndroidPlayer
-    m_APIs: 0b000000
+    m_APIs: 15000000
     m_Automatic: 0
   - m_BuildTarget: WindowsStandaloneSupport
     m_APIs: 02000000
@@ -772,7 +771,7 @@ PlayerSettings:
   hmiLogStartupTiming: 0
   hmiCpuConfiguration: 
   apiCompatibilityLevel: 6
-  activeInputHandler: 0
+  activeInputHandler: 2
   windowsGamepadBackendHint: 0
   cloudProjectId: 
   framebufferDepthMemorylessMode: 0
