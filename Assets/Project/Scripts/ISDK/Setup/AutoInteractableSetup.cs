@@ -1,31 +1,24 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-using Oculus.Interaction.HandGrab;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace Oculus.Interaction.ComprehensiveSample
 {
     /// <summary>
-    /// Automatically sets up Interactables to reduce drag dropping
+    /// Validates that the interactables of a prefab sit under a PhysicsGrabbable.
+    /// Up to Interaction SDK v78 this component also injected that PhysicsGrabbable into every
+    /// child HandGrabInteractable; from ISDK v209 the interactable resolves its own Grabbable,
+    /// so the injection is no longer needed and the component only guards the prefab setup.
     /// </summary>
     public class AutoInteractableSetup : MonoBehaviour
     {
-        static List<HandGrabInteractable> _interactables = new List<HandGrabInteractable>();
-
         void Awake()
         {
-            var physicsGrabbable = GetComponentInParent();
-            if (physicsGrabbable == null)
+            if (GetComponentInParent() == null)
             {
                 Debug.LogWarning($"{nameof(AutoInteractableSetup)} expects to be a child of a {nameof(PhysicsGrabbable)}");
-                return;
             }
-
-            physicsGrabbable.GetComponentsInChildren(true, _interactables);
-            _interactables.ForEach(x => x.InjectOptionalPhysicsGrabbable(physicsGrabbable));
         }
-
 
         private PhysicsGrabbable GetComponentInParent()
         {

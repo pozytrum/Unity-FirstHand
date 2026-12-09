@@ -22,10 +22,13 @@ namespace Oculus.Interaction.ComprehensiveSample
         public float minWidth => GetLayoutSize(MaxSize.x, ValueType.MinWidth);
         public float preferredWidth => GetLayoutSize(MaxSize.x, ValueType.PreferredWidth);
         public float flexibleWidth => -1;
+        // Unity 6 (uGUI 2.6): ILayoutElement gained an explicit maximum size.
+        public float maxWidth => MaxSize.x < 0 ? -1 : MaxSize.x;
 
         public float minHeight => GetLayoutSize(MaxSize.y, ValueType.MinHeight);
         public float preferredHeight => GetLayoutSize(MaxSize.y, ValueType.PreferredHeight);
         public float flexibleHeight => -1;
+        public float maxHeight => MaxSize.y < 0 ? -1 : MaxSize.y;
 
         public int layoutPriority => _priority;
 

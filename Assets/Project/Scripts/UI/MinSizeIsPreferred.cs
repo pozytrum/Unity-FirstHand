@@ -27,8 +27,10 @@ namespace Oculus.Interaction.ComprehensiveSample
 
         float ILayoutElement.preferredWidth => -1;
         float ILayoutElement.flexibleWidth => -1;
+        float ILayoutElement.maxWidth => -1;
         float ILayoutElement.preferredHeight => -1;
         float ILayoutElement.flexibleHeight => -1;
+        float ILayoutElement.maxHeight => -1;
 
         void ILayoutElement.CalculateLayoutInputHorizontal() { }
         void ILayoutElement.CalculateLayoutInputVertical() { }
